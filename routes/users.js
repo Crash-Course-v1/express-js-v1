@@ -4,11 +4,21 @@ const router = express.Router();
 router.use(Routeslogger)
 
 router.get('/', (req, res) => {
+    console.log(`req.query.name : ${req.query.name}`);
     res.send('user list')
 })
 
-router.get('/new', (req, res) => {
-    res.send('Create New User')
+// router.get('/new', (req, res) => {
+//     res.send('Create New User')
+// })
+
+router.get('/new',(req, res) => {
+    res.render('users/new', {firstName : 'test'})
+})
+
+router.post('/', (req, res) => {
+    console.log(`req.body.firstName : ${req.body.firstName}`);
+    res.send('Create User')
 })
 
 router.route('/:id')
