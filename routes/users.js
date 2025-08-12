@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
+router.use(Routeslogger)
+
 router.get('/', (req, res) => {
     res.send('user list')
 })
@@ -47,9 +49,14 @@ const users = [
 
 router.param('id', (req, res, next, id) => {
     req.user = users[id]
-    console.log(req.user.name);
-    console.log(id);
+    console.log(`middleware from routes : ${req.user.name}`);
+    console.log(`middleware from routes : ${id}`);
     next()
 })
+
+function Routeslogger(req, res, next) {
+    console.log(`another middleware from routes : orginal url : ${req.originalUrl} and method is ${req.method}`)
+    next()
+}
 
 module.exports = router;
